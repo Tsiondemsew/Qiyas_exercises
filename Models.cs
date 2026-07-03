@@ -120,3 +120,43 @@ public class LabAssignment : IGradable
         return (FunctionalityScore * 0.7m) + (CodeQualityScore * 0.3m);
     }
 }
+
+
+
+// ==========================================
+// CUSTOM EXCEPTIONS (Exercise 7)
+// ==========================================
+
+/// <summary>
+/// TmsDatabaseException - Domain-specific database failure
+/// </summary>
+public class TmsDatabaseException : Exception
+{
+    public string Operation { get; }
+    
+    public TmsDatabaseException(string operation, string message) 
+        : base(message)
+    {
+        Operation = operation;
+    }
+    
+    public TmsDatabaseException(string operation, string message, Exception innerException) 
+        : base(message, innerException)
+    {
+        Operation = operation;
+    }
+}
+
+/// <summary>
+/// CapacityReachedException - Business rule violation
+/// </summary>
+public class CapacityReachedException : Exception
+{
+    public string CourseCode { get; }
+    
+    public CapacityReachedException(string courseCode)
+        : base($"Course {courseCode} has reached maximum capacity.")
+    {
+        CourseCode = courseCode;
+    }
+}
